@@ -66,16 +66,22 @@ a{color:inherit; text-decoration:none}
 .nav .cta:hover{background:var(--gold); color:#0d1117}
 
 /* ========== Hero ========== */
-.hero{position:relative; min-height:min(88vh,760px); display:flex; align-items:flex-end;
-  overflow:hidden; border-bottom:1px solid var(--line)}
-.hero .bg{position:absolute; inset:0; background:url("assets/hero-cover.jpg") center top/cover no-repeat;
-  filter:saturate(.98)}
+.hero{position:relative; min-height:min(88vh,760px); display:flex; align-items:center;
+  overflow:hidden; border-bottom:1px solid var(--line); background:#0b0f18}
+.hero .bg{position:absolute; inset:-6%; background:url("assets/hero-cover-ext.jpg") center/cover no-repeat;
+  filter:blur(46px) saturate(.65) brightness(.32); transform:scale(1.05)}
 .hero .veil{position:absolute; inset:0;
   background:
-    linear-gradient(180deg, rgba(13,17,23,.86) 0%, rgba(13,17,23,.42) 32%, rgba(13,17,23,.72) 62%, var(--bg) 100%),
-    radial-gradient(70% 60% at 18% 78%, rgba(127,185,154,.16), transparent 70%)}
+    linear-gradient(180deg, rgba(13,17,23,.92) 0%, rgba(13,17,23,.55) 42%, rgba(13,17,23,.9) 100%),
+    radial-gradient(60% 55% at 20% 72%, rgba(127,185,154,.14), transparent 70%)}
 .hero .inner{position:relative; width:100%; max-width:1180px; margin:0 auto;
-  padding:clamp(40px,7vw,80px) clamp(18px,4vw,40px) clamp(30px,5vw,54px)}
+  padding:clamp(40px,7vw,80px) clamp(18px,4vw,40px) clamp(30px,5vw,54px);
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(26px,4vw,56px); align-items:center}
+.hero .copy{min-width:0}
+.hero .art{margin:0}
+.hero .art img{display:block; width:100%; height:auto; border-radius:14px;
+  border:1px solid rgba(214,179,110,.22); box-shadow:0 36px 80px -28px rgba(0,0,0,.92)}
 .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:11.5px; letter-spacing:.28em;
   color:var(--jade); border:1px solid rgba(127,185,154,.32); border-radius:999px; padding:6px 14px}
 .hero h1{margin:20px 0 8px; font-family:var(--serif); font-weight:900;
@@ -284,6 +290,9 @@ footer .fl{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margi
 
 /* 响应式 */
 @media (max-width:980px){
+  .hero{min-height:auto}
+  .hero .inner{grid-template-columns:1fr}
+  .hero .art{order:-1; max-width:640px}
   .two,.two.rev,.about{grid-template-columns:1fr}
   .stats .row{grid-template-columns:repeat(2,1fr)}
   .cards,.mini3,.insights,.enemies,.regions,.plans{grid-template-columns:1fr}
@@ -334,17 +343,20 @@ footer .fl{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margi
   <div class="bg"></div>
   <div class="veil"></div>
   <div class="inner">
-    <span class="eyebrow">UNITY / ACTION ROGUELIKE</span>
-    <h1>玄域秘境</h1>
-    <p class="sub">东方玄幻 · 2D 俯视角动作 Roguelike｜系统与战斗策划 Demo</p>
-    <p class="lead">从山门出发，穿过桃林，最后在落霞古殿挑战紫霄妖君。探索途中开宝箱、采灵草、参悟石碑，收集灵石并选择适合自己的秘籍。整套循环已经跑通成可玩原型——战斗规则、资源消耗和数值设计都能上手验证。</p>
-    <div class="meta">
-      <span class="chip">类型 <b>2D 俯视角 · 动作 Roguelike</b></span>
-      <span class="chip">周期 <b>2026.11 – 12</b></span>
-      <span class="chip">我的职责 <b>系统 / 战斗 / 关卡 / 数值</b></span>
-      <span class="chip">引擎 <b>Unity · C#</b></span>
+    <div class="copy">
+      <span class="eyebrow">UNITY / ACTION ROGUELIKE</span>
+      <h1>玄域秘境</h1>
+      <p class="sub">东方玄幻 · 2D 俯视角动作 Roguelike｜系统与战斗策划 Demo</p>
+      <p class="lead">从山门出发，穿过桃林，最后在落霞古殿挑战紫霄妖君。探索途中开宝箱、采灵草、参悟石碑，收集灵石并选择适合自己的秘籍。整套循环已经跑通成可玩原型——战斗规则、资源消耗和数值设计都能上手验证。</p>
+      <div class="meta">
+        <span class="chip">类型 <b>2D 俯视角 · 动作 Roguelike</b></span>
+        <span class="chip">周期 <b>2026.11 – 12</b></span>
+        <span class="chip">我的职责 <b>系统 / 战斗 / 关卡 / 数值</b></span>
+        <span class="chip">引擎 <b>Unity · C#</b></span>
+      </div>
+      <span class="scroll"><i></i>往下看</span>
     </div>
-    <span class="scroll"><i></i>往下看</span>
+    <figure class="art"><img src="assets/hero-cover-ext.jpg" alt="《玄域秘境》落霞古殿 Boss 战：九尾紫霄妖君与持剑主角对峙"></figure>
   </div>
 </section>
 
